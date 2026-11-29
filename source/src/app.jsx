@@ -15,7 +15,7 @@ const site = {
     name: 'Yali Li',
     role: 'Engineer, production AI systems',
     location: 'Seattle area, Washington',
-    intro: 'I build systems that have to keep running after I close the laptop, a live futures execution service, a bus that lets two different models work one task, a nightly research agent that gets graded by a critic, and a booking tool for one-person studios. Before that, five years as a structural engineer.',
+    intro: 'I build systems that have to keep running after I close the laptop, a live futures execution service, a bus that lets two different models work one task, a nightly research agent that gets graded by a critic, and a benchmark of whether a second AI code reviewer catches what the first one missed. Before that, five years as a structural engineer.',
     links: [
       { label: 'Email', href: 'mailto:yalili8521@gmail.com' },
       { label: 'GitHub', href: 'https://github.com/yalili8521' }
@@ -148,6 +148,38 @@ const site = {
         broke: 'One question, and it was a real finding. The question asked which repository holds the critic rubric without naming one; the agent asked the user for the name instead of choosing, made no tool call, and scored two of five on relevance. The instructions only cover a named repository. I left the run as it was rather than tune the prompt to the test set; the fix is a second tool that lists repositories.',
         stayed: 'Nine of ten on both evaluators. Everything in it is a habit from the earlier projects: the critic from the nightly agent, the pre-registered bar from the crypto harness. It cost a few cents.',
         stack: ['Microsoft Foundry', 'azure-ai-projects', 'Responses API', 'GitHub API', 'cloud evaluation'],
+        mech: null
+      },
+      {
+        id: 'cross-model-review',
+        when: 'Nov 2026',
+        title: 'Does a second model catch what the first reviewer missed?',
+        summary: 'Claude Code and Codex CLI reviewing the same 25 real pull requests, alone and as each other\'s second opinion, scored by ReviewBench\'s judge against a pre-registered plan.',
+        repo: 'cross-model-review',
+        href: 'https://github.com/yalili8521/cross-model-review',
+        demo: 'https://yalili8521.github.io/cross-model-review/',
+        demoLabel: 'Results page',
+        problem: 'Teams run two AI code reviewers from different providers on the theory that the second catches what the first misses. I had run that setup myself for months and never measured it, and I could not find anyone who had.',
+        built: 'A standard-library Python harness that runs six arms over the ReviewBench test set: 25 pull requests, 13 languages, 342 golden issues labeled by senior engineers. Each tool reviews alone the way its users run it, then as the second opinion on the other\'s findings, either adding only or adding and vetoing. ReviewBench\'s own judge scores every arm, and a second judge from a third provider bounds the judge noise. The primary metric, the pass bar and the one-pass rule were written down before any score was seen; every change since is a dated amendment in the same file.',
+        broke: 'The first full run had to be discarded: the Claude arm had run on the CLI default model rather than the one named in the plan, because the harness never verified the model per call. It does now. One 14,600-line pull request exhausted a ChatGPT usage window three times before it completed. An interim report mislabeled one precision metric; it was corrected the same day and the correction is recorded in the plan.',
+        stayed: 'The direction is the result. Claude reviewing after Codex more than doubled golden recall, from 18.7 to 41.8 percent. Codex reviewing after Claude moved recall 1.5 points, inside judge noise, and letting the weaker reviewer veto was a net loss. One pair of models, on these dates, with these prompts.',
+        stack: ['Python stdlib', 'Claude Code CLI', 'Codex CLI', 'ReviewBench', 'GitHub Pages'],
+        mech: null
+      },
+      {
+        id: 'databento-lite',
+        when: 'Nov 2026',
+        title: 'A client library for an API with no official JavaScript client',
+        summary: 'databento-lite: a zero-dependency TypeScript client for the Databento Historical HTTP API, on npm, with tests that need no network and no key.',
+        repo: 'databento-lite',
+        href: 'https://github.com/yalili8521/databento-lite',
+        demo: 'https://www.npmjs.com/package/databento-lite',
+        demoLabel: 'On npm',
+        problem: 'Databento sells market data by the byte and publishes official clients in Python, C++ and Rust, but none for JavaScript. I was applying for their TypeScript role and wanted to show up with the library rather than describe it. The HTTP documentation renders in the browser only, so the wire protocol had to be read from the official Python client instead.',
+        built: 'A client that covers the part of the Historical API most applications need: metadata and cost estimates, symbology, and time series streamed as an async iterator over JSON Lines so a day of trades never has to fit in memory. Endpoint paths, form fields, defaults, auth and error shapes mirror the Python client; nothing is invented. Errors carry the status, case, message, request id and retry-after that support asks for. 429, 502, 503, 504 and network failures retry with backoff; other 4xx do not. Ships ESM and CommonJS with type declarations and zero runtime dependencies.',
+        broke: 'Nothing in the tests, because they run against a scripted fetch. The gap is the one I could not close without an account: the one-request live smoke test has never run with a real key, so authentication and error paths were checked by sending a fake key to the real gateway and reading the responses. The release workflow also had to learn to skip publishing when the tagged version was already on the registry.',
+        stayed: 'Twenty-three unit tests, CI on Node 18, 20 and 22, a tag-driven release with npm provenance, version 0.1.0 published. Billing is per byte, so the README says to price a request before pulling it.',
+        stack: ['TypeScript', 'tsup', 'Vitest', 'GitHub Actions', 'npm'],
         mech: null
       }
     ]
