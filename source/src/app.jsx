@@ -130,25 +130,11 @@ const site = {
         repo: 'agent-bus',
         href: 'https://github.com/yalili8521/agent-bus',
         problem: 'A second model catches what the first one is blind to, but two agents talking freely either loop politely forever or both edit the same file. I needed a protocol, not a chat.',
-        built: 'A SQLite message bus where the schema is the protocol: one agent holds the execution token per turn, handoffs are structured payloads rather than prose, a human message is checked before every turn, and only the reviewer can finalize done. The same idea shrank into a stdlib MCP server that puts Codex on tap inside any Claude Code session, which is the piece I use every day.',
+        built: 'A SQLite message bus where the schema is the protocol: one agent holds the execution token per turn, handoffs are structured payloads rather than prose, a human message is checked before every turn, and only the reviewer can finalize done. The same idea shrank into a stdlib MCP server that puts Codex on tap inside any Claude Code session, which I used daily until the official Codex plugin for Claude Code replaced it in November 2026.',
         broke: 'A hung Codex child left no evidence of what it was doing for three calls in a row. The bridge now logs every call to stderr and tree-kills on timeout, because a plain kill orphans children on Windows.',
         stayed: 'Transport matters less than protocol. The reviewer being read-only is enforced by its permissions, not by trust.',
         stack: ['Python stdlib', 'SQLite', 'MCP', 'Claude + Codex'],
         mech: 'token'
-      },
-      {
-        id: 'meibook',
-        when: 'Jun 2026',
-        title: 'A notebook replacement for one-person studios',
-        summary: 'MeiBook: appointments, a prepaid membership-card ledger and revenue for nail and lash studios, with no backend and no sign-up.',
-        repo: 'meibook',
-        href: 'https://github.com/yalili8521/meibook',
-        problem: 'Every time I wanted a haircut I had to call the studio, and I kept wishing I could just book on a website. The one-person studios I go to run on a paper notebook: who has how much left on their prepaid card, who to remind tomorrow, how much actually came in this month. The English tools charge for hardware or take a cut, and none of them model a prepaid balance well.',
-        built: 'A Chinese-first Progressive Web App: a fourteen-day calendar with ten-second appointment entry, a membership-card ledger in integer cents that is append-only (mistakes are corrected with an adjustment, never deleted), and revenue that separates cash received from service value from card consumption so top-ups are never counted twice. Data stays in the browser with JSON export and import. Twenty-one pure-logic assertions cover the money and date helpers.',
-        broke: 'Nothing in the code. It was deliberately held at version 0.1, and the piece I wanted most as a customer, a public booking page, is still on the roadmap: the validation step said run a distribution test with real studio owners first, and that test has not been run.',
-        stayed: 'A product can be finished enough to use in thirty minutes and still not be worth shipping until someone asks for it.',
-        stack: ['React 18', 'Vite', 'PWA', 'localStorage'],
-        mech: null
       },
       {
         id: 'foundry',
