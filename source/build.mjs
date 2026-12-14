@@ -34,12 +34,6 @@ for (const f of staticAssets) {
   }
 }
 
-// Copy image assets (project screenshots) to ../assets
-if (existsSync(`${SRC}/assets`)) {
-  await cp(`${SRC}/assets`, `${OUT}/assets`, { recursive: true });
-  console.log(`copy  ${SRC}/assets  ->  ${OUT}/assets`);
-}
-
 // Compile JSX -> JS
 // Classic transform: output uses global React.createElement.
 // React / ReactDOM load as externals from CDN via <script> tags in index.html.
