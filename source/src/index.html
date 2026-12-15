@@ -6,7 +6,7 @@
 <title>Yali Li, engineer: production AI systems</title>
 
 <!-- SEO -->
-<meta name="description" content="Yali Li builds production AI systems: a live futures execution service, a two-model agent bus, a nightly research agent with a critic loop, pre-registered quant research. This page tells why each one exists and what it broke." />
+<meta name="description" content="Yali Li builds production AI systems: an LLM workflow where the model proposes and a person approves, a live futures execution service, a benchmark of cross-model code review. This page tells why each one exists and what it broke." />
 <meta name="author" content="Yali Li" />
 <meta name="keywords" content="Yali Li, applied AI engineer, production AI systems, LLM agents, MCP, trading execution, forward deployed engineer, solution engineer" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -40,7 +40,7 @@
   "name": "Yali Li",
   "url": "https://dearyali.com",
   "jobTitle": "Engineer, production AI systems",
-  "description": "Builds production AI systems: live trading execution, multi-agent protocols, nightly research agents with critic loops, pre-registered quantitative research. Licensed Professional Engineer (Washington) with five years in structural engineering.",
+  "description": "Builds production AI systems: an approval-gated LLM workflow, live trading execution, evaluation of AI code review, lexical retrieval with cited answers.",
   "email": "mailto:yalili8521@gmail.com",
   "address": { "@type": "PostalAddress", "addressRegion": "WA", "addressCountry": "US" },
   "knowsLanguage": ["en", "zh"],
@@ -52,7 +52,7 @@
     "Model Context Protocol",
     "Trading execution infrastructure",
     "Evaluation loops for AI agents",
-    "Structural engineering"
+    "Lexical retrieval with cited answers"
   ]
 }
 </script>
@@ -1236,8 +1236,19 @@
   .skills-list li { font-size: 13.5px; line-height: 1.45; color: var(--ink-dim); padding: 8px 0; border-top: 1px solid var(--rule); }
   .skills-list li:first-child { border-top: 0; }
 
+  /* home: what I am looking for */
+  .h-looking { margin-top: 28px; max-width: 660px; }
+  .h-looking-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tint); margin-bottom: 6px; }
+  .h-looking-text { font-size: 16.5px; line-height: 1.6; color: var(--ink); }
+
+  /* project screenshots, shown where a mechanism diagram would go */
+  .story-shot { margin: 12px 0 12px -60px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+  .story-shot img { display: block; width: 100%; height: auto; }
+  .story-shot figcaption { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--ink-faint); padding: 9px 14px; border-top: 1px solid var(--rule); }
+
   @media (max-width: 900px) {
     .skills-grid { grid-template-columns: 1fr; }
+    .story-shot { margin-left: 0; }
   }
 </style>
 </head>
@@ -1258,7 +1269,7 @@
       <p><strong>Engineer. Production AI systems. Seattle area, Washington.</strong></p>
       <p>I build systems that have to keep running after I close the laptop. This page tells the story of each project: why it exists, how it was built, and what it broke.</p>
       <h2>Projects</h2>
-      <p>01 <a href="https://github.com/yalili8521/gcn">gcn</a>, the first repository (2020 to 2021). 02 A store that needed a second person (2025). 03 <a href="https://github.com/yalili8521/quantitivestocks">quantitivestocks</a>, a model that predicts a number, not a direction. 04 <a href="https://github.com/yalili8521/subscription-tracker">subscription-tracker</a>, a tracker that reads my inbox. 05 <a href="https://github.com/yalili8521/auto-trader">auto-trader</a>, auto trading systems. 06 <a href="https://github.com/yalili8521/pain-finder-agent">pain-finder-agent</a>, a writer that gets graded every night. 07 <a href="https://github.com/yalili8521/agent-bus">agent-bus</a>, two models, one task, one token. 08 <a href="https://github.com/yalili8521/foundry-repo-explainer">foundry-repo-explainer</a>, the same habit on a platform I had never used. 09 <a href="https://github.com/yalili8521/cross-model-review">cross-model-review</a>, does a second model catch what the first reviewer missed? 10 <a href="https://github.com/yalili8521/databento-lite">databento-lite</a>, a client library for an API with no official JavaScript client.</p>
+      <p>01 <a href="https://github.com/yalili8521/gcn">gcn</a>, the first repository (2020 to 2021). 02 A store that needed a second person (2025). 03 <a href="https://github.com/yalili8521/quantitivestocks">quantitivestocks</a>, a model that predicts a number, not a direction. 04 <a href="https://github.com/yalili8521/subscription-tracker">subscription-tracker</a>, a tracker that reads my inbox. 05 <a href="https://github.com/yalili8521/auto-trader">auto-trader</a>, auto trading systems. 06 <a href="https://github.com/yalili8521/pain-finder-agent">pain-finder-agent</a>, a writer that gets graded every night. 07 <a href="https://github.com/yalili8521/agent-bus">agent-bus</a>, two models, one task, one token. 08 <a href="https://github.com/yalili8521/foundry-repo-explainer">foundry-repo-explainer</a>, the same habit on a platform I had never used. 09 <a href="https://github.com/yalili8521/cross-model-review">cross-model-review</a>, does a second model catch what the first reviewer missed? 10 <a href="https://github.com/yalili8521/databento-lite">databento-lite</a>, a client library for an API with no official JavaScript client. 11 <a href="https://github.com/yalili8521/berkshire-record">berkshire-record</a>, an index that ranks text it does not ship.</p>
       <h2>Contact</h2>
       <p>Email: <a href="mailto:yalili8521@gmail.com">yalili8521@gmail.com</a><br/>
       GitHub: <a href="https://github.com/yalili8521">github.com/yalili8521</a></p>

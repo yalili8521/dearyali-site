@@ -7,7 +7,7 @@ const { useEffect, useRef, useState } = React;
 const site = {
   nav: [
     { href: '#projects', label: 'Projects' },
-    { href: '#work', label: 'Work' },
+    { href: '#work', label: 'Experience' },
     { href: '#how', label: 'How I work' },
     { href: '#contact', label: 'Contact' }
   ],
@@ -15,7 +15,8 @@ const site = {
     name: 'Yali Li',
     role: 'Engineer, production AI systems',
     location: 'Seattle area, Washington',
-    intro: 'I build systems that have to keep running after I close the laptop, a live futures execution service, a bus that lets two different models work one task, a nightly research agent that gets graded by a critic, and a benchmark of whether a second AI code reviewer catches what the first one missed. Before that, five years as a structural engineer.',
+    intro: 'I build systems that have to keep running after I close the laptop: an LLM workflow where the model only proposes and a person approves, a live futures execution service, and a benchmark of whether a second AI code reviewer catches what the first one missed.',
+    looking: 'AI Engineer or Forward Deployed Engineer roles. Remote, Seattle area or relocation.',
     links: [
       { label: 'Email', href: 'mailto:yalili8521@gmail.com' },
       { label: 'GitHub', href: 'https://github.com/yalili8521' }
@@ -71,18 +72,19 @@ const site = {
       },
       {
         id: 'subtracker',
-        when: 'Mar 2026',
+        when: 'Mar 2026, rebuilt Nov 2026',
         title: 'A tracker that reads my inbox',
-        summary: 'Subscriptions found by reading billing emails, a serverless backend on Vercel, and a second model that caught what the first one was sending away.',
+        summary: 'Subscriptions found by reading billing emails. Since November 2026 the model only proposes: a person approves each record, and the database enforces it.',
         repo: 'subscription-tracker',
         href: 'https://github.com/yalili8521/subscription-tracker',
         demo: 'https://subscription-tracker-iota-roan.vercel.app',
         demoLabel: 'Live app',
         problem: 'Recurring charges hide in receipts: streaming, cloud storage, API usage, insurance. I wanted one page that listed all of them with the next payment date, and I did not want to type them in.',
         built: 'A React and TypeScript front end with a monthly calendar of payment dates, a serverless API on Vercel functions backed by MongoDB, Google sign-in, and a Gmail import that pulls billing emails and asks a model whether each one is a subscription receipt, for which service, how much and how often. Sessions are signed with HMAC, Gmail tokens are encrypted at rest, every input is validated with a schema. Three days and 55 commits.',
+        rebuilt: 'In November 2026 I rebuilt it so the model can only propose. Each flagged billing email becomes a proposal carrying the redacted snippet the model saw, the model id, the prompt version and its confidence. A person approves, edits or rejects it with a reason. Nine deterministic guardrail rules rerun inside the approval transaction, and every step lands in an append-only audit log enforced by database triggers. The data moved from MongoDB to PostgreSQL. A 50-case evaluation set, 15 of them adversarial and 5 of those prompt injections, gates CI against a committed baseline, and all 15 adversarial cases are held. 87 tests run on a real Postgres, including a ten-way concurrent approval race that yields exactly one write.',
         broke: 'Nothing in production. The review did. A security pass removed a hardcoded fallback secret, added timing-safe comparisons, rate limits on scans and a CSRF state on the OAuth flow. Then Codex read the import and pointed out that the full email body, with whatever it contained, was being sent to the model. The fix redacts the content before analysis.',
         stayed: 'A second model reads what the first one wrote. That review habit went into every project after this one. Deployed on Vercel.',
-        stack: ['React', 'TypeScript', 'Vercel functions', 'MongoDB', 'Gmail API', 'OpenAI'],
+        stack: ['React', 'TypeScript', 'Vercel functions', 'PostgreSQL', 'Google OAuth', 'Gmail API', 'Vitest', 'GitHub Actions'],
         mech: 'inbox'
       },
       {
@@ -159,10 +161,11 @@ const site = {
         href: 'https://github.com/yalili8521/cross-model-review',
         demo: 'https://yalili8521.github.io/cross-model-review/',
         demoLabel: 'Results page',
+        shot: { src: 'assets/cross-model-review.jpg', alt: 'The public write-up of the cross-model review study', caption: 'Public write-up at yalili8521.github.io/cross-model-review' },
         problem: 'Teams run two AI code reviewers from different providers on the theory that the second catches what the first misses. I had run that setup myself for months and never measured it, and I could not find anyone who had.',
         built: 'A standard-library Python harness that runs six arms over the ReviewBench test set: 25 pull requests, 13 languages, 342 golden issues labeled by senior engineers. Each tool reviews alone the way its users run it, then as the second opinion on the other\'s findings, either adding only or adding and vetoing. ReviewBench\'s own judge scores every arm, and a second judge from a third provider bounds the judge noise. The primary metric, the pass bar and the one-pass rule were written down before any score was seen; every change since is a dated amendment in the same file.',
         broke: 'The first full run had to be discarded: the Claude arm had run on the CLI default model rather than the one named in the plan, because the harness never verified the model per call. It does now. One 14,600-line pull request exhausted a ChatGPT usage window three times before it completed. An interim report mislabeled one precision metric; it was corrected the same day and the correction is recorded in the plan.',
-        stayed: 'The direction is the result. Claude reviewing after Codex more than doubled golden recall, from 18.7 to 41.8 percent. Codex reviewing after Claude moved recall 1.5 points, inside judge noise, and letting the weaker reviewer veto was a net loss. One pair of models, on these dates, with these prompts.',
+        stayed: 'The direction is the result. Claude reviewing after Codex more than doubled golden recall, from 18.7 to 41.8 percent, at a cost of 6.2 points of precision. Codex reviewing after Claude moved recall 1.5 points, inside judge noise, and letting the weaker reviewer veto was a net loss. The second judge agreed with the first on 93.2 percent of 1,602 findings. One pair of models, on these dates, with these prompts.',
         stack: ['Python stdlib', 'Claude Code CLI', 'Codex CLI', 'ReviewBench', 'GitHub Pages'],
         mech: null
       },
@@ -181,12 +184,30 @@ const site = {
         stayed: 'Twenty-three unit tests, CI on Node 18, 20 and 22, a tag-driven release with npm provenance, version 0.1.0 published. Billing is per byte, so the README says to price a request before pulling it.',
         stack: ['TypeScript', 'tsup', 'Vitest', 'GitHub Actions', 'npm'],
         mech: null
+      },
+      {
+        id: 'berkshire-record',
+        when: 'Dec 2026',
+        title: 'An index that ranks text it does not ship',
+        summary: 'The Berkshire Record: questions about Buffett\'s shareholder letters, answered by the reader\'s own model with a footnote on every cited passage, from about 300 compiled pages and an index of the letters that holds only word counts and the opening of each passage.',
+        repo: 'berkshire-record',
+        href: 'https://github.com/yalili8521/berkshire-record',
+        demo: 'https://yalili8521.github.io/berkshire-record/',
+        demoLabel: 'Open the site',
+        shot: { src: 'assets/berkshire-record.jpg', alt: 'The cover page of The Berkshire Record with its search box', caption: 'The site at yalili8521.github.io/berkshire-record' },
+        problem: 'The shareholder letters are copyrighted, so a public site that answers questions about them cannot ship their full text. But search needs the full wording of a passage to find it, and an answer is only worth reading if every claim points at the passage it came from.',
+        built: 'A site with no backend. For every letter passage the repository holds the counts of its words, its length and its opening, which is enough for BM25 search in the browser to rank it by its full wording. Search covers 3,475 passages: the 1,643 passages of the shareholder letters, Charlie Munger\'s Wesco letters on the same terms, and about 300 compiled wiki pages, which are held whole. Answers are composed by a model the reader brings, through a tool-calling loop in the page or through a small Model Context Protocol server with three tools; each cited passage becomes a footnote. A test asserts that the rankings match full-text search. Two scripts let a reader rebuild the full text on their own computer from where the letters are published.',
+        brokeLabel: 'Limits',
+        broke: 'Two limits, stated in the README. None of the model providers in the connect dialog has been tested with a real key yet; the connection was tested against a local stand-in that speaks the same format. And the rebuild is close, not exact: on a full run on 2026-12-04, 3,090 of the 3,108 source passages were filled, 3,018 of them identical to the originals, 57 differing by under 3 percent in length and 15 by 3 to 8 percent, nearly all of those in the 1971 to 1976 letters.',
+        stayed: 'Reading and searching need no AI at all. A model is only needed to compose an answer, and the reader brings their own.',
+        stack: ['JavaScript', 'Python', 'BM25', 'Model Context Protocol', 'GitHub Pages'],
+        mech: null
       }
     ]
   },
   work: {
-    title: 'Work history',
-    intro: 'A path through structural engineering, a store, and production AI.',
+    title: 'Experience',
+    intro: 'Where I have worked, most recent first.',
     rows: [
       { dates: '2025 to now', title: 'Builder and learner', org: 'Seattle area, Washington', line: 'The projects on this site, built and operated on my own account, my own store, or my own deadline.' },
       { dates: 'Aug 2025 to Nov 2025', title: 'Full-stack engineering bootcamp', org: 'Student', line: 'JavaScript, Node and React, full time. Projects: Funzmart, a toy store, and Salinaka, an eyewear store, both in React; a vacation-planning page in plain JavaScript; and a dashboard with an Express and MongoDB backend (auth, e-commerce, CRM and analytics routes) and a Vite frontend.', links: [{ label: 'funzmart demo', href: 'https://yalili8521.github.io/funzmart/' }, { label: 'funzmart code', href: 'https://github.com/yalili8521/funzmart' }, { label: 'salinaka demo', href: 'https://yalili8521.github.io/salinaka/' }, { label: 'salinaka code', href: 'https://github.com/yalili8521/salinaka' }, { label: 'vacation page demo', href: 'https://jsproject-yl.vercel.app' }, { label: 'JsProject_YL', href: 'https://github.com/yalili8521/JsProject_YL' }, { label: 'dashboard demo', href: 'https://node-js-yl-a76s.vercel.app' }, { label: 'NodeJS-YL', href: 'https://github.com/yalili8521/NodeJS-YL' }] },
@@ -209,13 +230,13 @@ const site = {
     ]
   },
   skills: [
-    { group: 'AI and agents', items: ['Claude API and Claude Code', 'Multi-agent orchestration, Model Context Protocol servers', 'Evaluation loops with critic agents', 'Scheduled agent pipelines'] },
-    { group: 'Software', items: ['Python', 'JavaScript and React', 'FastAPI and Flask services, REST integrations', 'Windows services, Cloudflare Tunnel, SQLite'] },
+    { group: 'AI and agents', items: ['Claude, OpenAI and Gemini APIs; Claude Code', 'Tool calling and Model Context Protocol servers', 'Evaluation sets, pass bars set in advance, critic agents', 'Lexical retrieval (BM25) with cited answers'] },
+    { group: 'Software', items: ['Python', 'TypeScript, JavaScript and React', 'FastAPI and Flask services, REST integrations', 'PostgreSQL and SQLite, Windows services, Cloudflare Tunnel'] },
     { group: 'Data and engineering', items: ['Backtesting and walk-forward validation', 'pandas, NumPy, scikit-learn', 'Finite element analysis, SAP2000 and ABAQUS'] }
   ],
   contact: {
     title: 'Contact',
-    line: 'About positions and opportunities in applied AI, solution engineering or forward-deployed work, I would like to talk. Greater Seattle, or remote in the US.',
+    line: 'About AI engineer and forward deployed engineer roles, I would like to talk. Remote, Seattle area or relocation.',
     methods: [
       { label: 'Email', value: 'yalili8521@gmail.com', href: 'mailto:yalili8521@gmail.com' },
       { label: 'GitHub', value: 'github.com/yalili8521', href: 'https://github.com/yalili8521' },
@@ -554,8 +575,9 @@ function MechInbox() {
       })}
 
       <line x1="470" y1="130" x2="580" y2="130" stroke="var(--ink-faint)" strokeWidth="1" />
-      <text x="525" y="118" textAnchor="middle" fontFamily={MONO} fontSize="9" letterSpacing="1" fill="var(--tint)">MODEL</text>
+      <text x="525" y="118" textAnchor="middle" fontFamily={MONO} fontSize="9" letterSpacing="1" fill="var(--tint)">MODEL PROPOSES</text>
       <text x="525" y="148" textAnchor="middle" fontFamily={MONO} fontSize="8" letterSpacing="0.6" fill="var(--ink-faint)">body redacted first</text>
+      <text x="525" y="162" textAnchor="middle" fontFamily={MONO} fontSize="8" letterSpacing="0.6" fill="var(--ink-faint)">a person approves</text>
       {rows.map((r, i) => r.amt && (
         <circle key={i} r="3" fill="var(--tint)" opacity="0">
           <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes={`0;${f(Number(t0(i)) + 0.05)};${f(Number(t0(i)) + 0.055)};${f(Number(t0(i)) + 0.095)};${f(Number(t0(i)) + 0.1)};1`} dur={DUR} repeatCount="indefinite" />
@@ -618,8 +640,15 @@ function StoryRow({ c, open, onToggle, index }) {
         <div id={`${c.id}-body`} className="story-body">
           <div className="beat"><div className="beat-label">The problem</div><p className="beat-text">{c.problem}</p></div>
           <div className="beat"><div className="beat-label">What I built</div><p className="beat-text">{c.built}</p></div>
+          {c.rebuilt && <div className="beat"><div className="beat-label">What changed</div><p className="beat-text">{c.rebuilt}</p></div>}
           {Mech && <div className="agent-diagram mech"><Mech /></div>}
-          <div className="beat"><div className="beat-label">What broke</div><p className="beat-text dim">{c.broke}</p></div>
+          {c.shot && (
+            <figure className="story-shot">
+              <img src={c.shot.src} alt={c.shot.alt} loading="lazy" />
+              <figcaption>{c.shot.caption}</figcaption>
+            </figure>
+          )}
+          <div className="beat"><div className="beat-label">{c.brokeLabel || 'What broke'}</div><p className="beat-text dim">{c.broke}</p></div>
           {c.incidents && (
             <div className="incidents">
               {c.incidents.map((inc, i) => (
@@ -692,7 +721,7 @@ function PageHead({ title, intro }) {
 function HomePage() {
   const cards = [
     { href: '#projects', title: 'Projects', line: 'In the order they happened. Why each exists, how it was built, what it broke.' },
-    { href: '#work', title: 'Work', line: 'Structural engineering, a store, then production AI.' },
+    { href: '#work', title: 'Experience', line: 'Where I have worked, most recent first.' },
     { href: '#how', title: 'How I work', line: 'The process is always the interesting part.' },
     { href: '#contact', title: 'Contact', line: 'Email, GitHub, and where I am.' }
   ];
@@ -706,6 +735,10 @@ function HomePage() {
         {site.hero.links.map((l) => (
           <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{l.label}</a>
         ))}
+      </div>
+      <div className="h-looking">
+        <div className="h-looking-label">What I am looking for</div>
+        <p className="h-looking-text">{site.hero.looking}</p>
       </div>
       <div className="home-grid">
         {cards.map((c) => (
