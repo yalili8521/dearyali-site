@@ -232,7 +232,7 @@ const site = {
   skills: [
     { group: 'AI and agents', items: ['Claude, OpenAI and Gemini APIs; Claude Code', 'Tool calling and Model Context Protocol servers', 'Evaluation sets, pass bars set in advance, critic agents', 'Lexical retrieval (BM25) with cited answers'] },
     { group: 'Software', items: ['Python', 'TypeScript, JavaScript and React', 'FastAPI and Flask services, REST integrations', 'PostgreSQL and SQLite, Windows services, Cloudflare Tunnel'] },
-    { group: 'Data and engineering', items: ['Backtesting and walk-forward validation', 'pandas, NumPy, scikit-learn', 'Finite element analysis, SAP2000 and ABAQUS'] }
+    { group: 'Data and engineering', items: ['Backtesting and walk-forward validation', 'pandas, NumPy, scikit-learn'] }
   ],
   contact: {
     title: 'Contact',
